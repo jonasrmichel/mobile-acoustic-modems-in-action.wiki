@@ -6,16 +6,12 @@ This project is interested in investigating the practicality and reliability of 
 
 The increasing density of mobile devices enables many envisioned localized peer-to-peer applications. As commercial off-the-shelf (COTS) smartphones become more powerful, it is worthwhile to revisit the use of sound as a medium for aerial digital device-to-device communications. This project extends existing work on acoustic modems and investigates practical issues of deploying an acoustic device-to-device communication system in mobile settings.
 
-```
-Contents
-```
-
 
 # Sound in Digital Communications #
 
 ---
 
-Water is a poor medium for radio and optical signal propagation, but excellent for sound propagation [(1)](ProjectReport#References.md). Since the 1940s, sound has been used by submarine crews to position, detect objects and enemy craft, and to communicate. Advances in digital signal processing (DSP) hardware and techniques have helped make underwater acoustic modems possible resulting in an increased interest in acoustics for underwater communications [(2)](ProjectReport#References.md) and underwater wireless sensor networks [(3)](ProjectReport#References.md). Several underwater acoustic modems are available as commercial products [(4,5,6)](ProjectReport#References.md) and research platforms [(7,8,9)](ProjectReport#References.md). Typically, these modems make use of upper audible and lower ultrasonic bands (12-30 KHz).
+Water is a poor medium for radio and optical signal propagation, but excellent for sound propagation [1](ProjectReport#References.md). Since the 1940s, sound has been used by submarine crews to position, detect objects and enemy craft, and to communicate. Advances in digital signal processing (DSP) hardware and techniques have helped make underwater acoustic modems possible resulting in an increased interest in acoustics for underwater communications [(2)](ProjectReport#References.md) and underwater wireless sensor networks [(3)](ProjectReport#References.md). Several underwater acoustic modems are available as commercial products [(4,5,6)](ProjectReport#References.md) and research platforms [(7,8,9)](ProjectReport#References.md). Typically, these modems make use of upper audible and lower ultrasonic bands (12-30 KHz).
 
 |![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_uwsn.jpg](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_uwsn.jpg)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------|
