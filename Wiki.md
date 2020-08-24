@@ -13,7 +13,7 @@ The increasing density of mobile devices enables many envisioned localized peer-
 
 Water is a poor medium for radio and optical signal propagation, but excellent for sound propagation [(1)](Wiki#references). Since the 1940s, sound has been used by submarine crews to position, detect objects and enemy craft, and to communicate. Advances in digital signal processing (DSP) hardware and techniques have helped make underwater acoustic modems possible resulting in an increased interest in acoustics for underwater communications [(2)](Wiki#references) and underwater wireless sensor networks [(3)](Wiki#references). Several underwater acoustic modems are available as commercial products [(4,5,6)](Wiki#references) and research platforms [(7,8,9)](Wiki#references). Typically, these modems make use of upper audible and lower ultrasonic bands (12-30 KHz).
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_uwsn.jpg](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_uwsn.jpg)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_uwsn.jpg](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_uwsn.jpg)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 1.** Underwater wireless sensor network.                                                                                                      |
 
@@ -37,7 +37,7 @@ While an acoustic channel cannot achieve the high bit rates and low latency of h
   * Unlike optical media (e.g., infrared), sound does not require a direct line-of-sight.
   * Using sound as a communication medium exposes communication to humans. This feature may be a hindrance. However, some applications may actually benefit from human awareness of device-to-device communication.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_sound_locality.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_sound_locality.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_sound_locality.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_sound_locality.png)|
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 2.** Sound is inherently localized.                                                                                                                               |
 
@@ -47,7 +47,7 @@ While an acoustic channel cannot achieve the high bit rates and low latency of h
 
 Mobile applications desiring localized ad hoc communication that doesn’t require high bit rates can use sound. A good example of such an application is mobile service discovery. Mobile devices may use an acoustic modem to periodically broadcast some small piece of network or service identification information (e.g., an IP address or an SSID). Nearby devices that hear and decode this information may establish a connection to the broadcasting device over a higher bit rate RF (e.g., Internet) connection to perform subsequent application-dependent tasks.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_acomm_discovery.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_acomm_discovery.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_acomm_discovery.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_acomm_discovery.png)|
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 3.** Using an acoustic modem to discovery nearby mobile devices.                                                                                                    |
 
@@ -63,7 +63,7 @@ Designing a general-purpose acoustic modem for mobile applications is difficult.
 
 An acoustic channel is far from ideal for digital communication purposes. The Doppler effect is particularly noticeable. Even the slightest amount of movement can induce relatively large perceived frequency differences between transmitters and receivers. For example, the velocity difference that would result from two people walking in opposite directions (about 3 m/s) would result in a perceived frequency difference of about 1%. Everyday environments are noisy too. The figures below (**Figure 4**) show some frequency analysis of ambient noise around The University of Texas at Austin campus. These environments are particularly noisy in a mobile acoustic modem’s operating band (the 1-7 KHz band).
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ambient_noise.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ambient_noise.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ambient_noise.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ambient_noise.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 4.** Ambient noise around the UT Austin campus.                                                                                                                 |
 
@@ -79,25 +79,25 @@ This project investigates the practicality and reliability of mobile acoustic mo
 
 The primary modulation technique used in this project’s experiments is a musically oriented variation of a binary amplitude-shift keyring (B-ASK). Given a string of ASCII characters, each character’s bits are encoded to one of eight tones (one for each bit of each character (byte)) separated by pentatonic steps.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_txr.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_txr.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_txr.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_txr.png)|
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 5.** Encoding `N` bits using the pentatonic codec.                                                                                                                |
 
 The presence or absence of a tone at one of these given frequencies indicates a binary one or zero, respectively. The encoding of the letter “a” is illustrated in **Figure 6**.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_ex.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_ex.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_ex.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_ex.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 6.** Encoding the character "a" using the pentatonic codec.                                                                                                     |
 
 A data transmission (**Figure 7**) is preceded by a Hail tone, which enables a receiver to synchronize to the transmission in time, and a set of Calibration signals, which allows a receiver to equalize out nonuniformities in the received audio signal.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_tx.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_tx.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_tx.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_tx.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 7.** A data transmission produced by the pentatonic codec.                                                                                                      |
 
 A receiver continuously performs a simple correlated frequency detection function (**Figure 8**) to detect the presence or absence of certain frequencies.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_corr_rx.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_corr_rx.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_corr_rx.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_corr_rx.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 8.** Correlated receiver.                                                                                                                           |
 
@@ -111,19 +111,19 @@ The code developed for the mobile-to-mobile experiments here is based on the And
 
 The second Digital Voices modulation technique investigated in this project employs a combination of ASK, phase shift, and pulse width modulation (PWM). The encoding process begins by feeding a string of ASCII characters through a Huffman encoder producing a sequence of the numbers one through four. The Digital Voices authors observed that crickets chirp in bursts of three quick chirps. To mimic this behavior, a data transmission is broken into equally sized time slots, or frames. Next, every four digits of the Huffman-compressed sequence are encoded to a three-chirp “packet.” The last three digits of every block of four are encoded to one of four amplitude-pulse width pairs.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_txr.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_txr.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_txr.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_txr.png)|
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 9.** Encoding `N` integers using the cricket codec.                                                                                                         |
 
 The first digit of every block of four indicates the phase of the frame – where the three chirps occur within the frame. The encoding of the string “aeiou” is shown in **Figure 10**.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_ex.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_ex.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_ex.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_ex.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 10.** Encoding the string "aeiou" using the cricket codec.                                                                                                |
 
 Similar to the pentatonic codec, a data transmission encoded with the cricket codec (**Figure 11**) is preceded by a Hail signal to enable a receiver to synchronize to the transmission and equalize out any nonuniformities in the received audio signal. A Hail signal is also appended to each transmission to indicate an end of transmission. A received audio signal is decoded using the same correlation function as the pentatonic codec. The width of pulse is determined by taking its Euclidian norm.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_tx.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_cricket_tx.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_tx.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_cricket_tx.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 11.** A data transmission produced by the cricket codec.                                                                                                  |
 
@@ -137,7 +137,7 @@ As part of this project, the cricket codec was implemented on the Android platfo
 
 **Figure 12** illustrates the general architecture of a receiver in the Android implementations. A `MicrophoneListener` thread continuously records two-second blocks of 16-bit audio. Next, a block of 16-bit audio is converted to 8-bit audio. A `StreamDecoder` thread performs packet detection and symbol-to-bit conversion, in the case of the pentatonic codec, or symbol-to-integer conversion, in the case of the cricket codec, using the correlation function above. Finally, the bits or integers are decoded.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_rx_arch.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_rx_arch.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_rx_arch.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_rx_arch.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 12.** Receiver architecture.                                                                                                                        |
 
@@ -153,33 +153,33 @@ This project is interested in investigating the practicality and reliability of 
 
 Forward Error Correction (FEC) is a common way of mitigating data loss in a noisy or lossy channel. An **_(n,k)_** FEC code encodes **_k_** blocks of source data to `n` blocks of encoded data such that any **_k_** the original source data can be reconstructed from any subset of **_k_** encoded blocks. This is illustrated in **Figure 13**.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_fec.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_fec.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_fec.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_fec.png)|
 |:----------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 13.** Forward error correction.                                                                                                             |
 
 To investigate the utility of FEC for acoustic modems I implemented a Reed Solomon FEC scheme as a drop-in component on the Android platform. The Reed Solomon encoder produces **_n-k_** parity bytes, which can detect and correct up to _**n-k**_ erasures (corrupted bytes) by the decoder. Parity bytes are appended to a transmission.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_tx-fec.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_pentatonic_tx-fec.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_tx-fec.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_pentatonic_tx-fec.png)|
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 14.** A data transmission with appended FEC parity bytes.                                                                                                               |
 
 Using the Digital Voices pentatonic codec I investigated the impact of different amounts of redundancy on the robustness of acoustic data transfer. The experimental setup is depicted in **Figure 15**. I placed two LG Optimus 3D P920 smartphones side-by-side. These two devices acted as my transmitter (Tx) and receiver (Rx). A third device (an HTC myTouch smartphone) was placed a variable distance away and was programmed to play steady noise at the eight frequencies of the pentatonic codec. At a given distance the signal to noise ratio (SNR) was measured at the Rx device by playing a short calibration sequence from the Tx device (the signal) then from the interfering device (the noise). Next, while the noise signal was played from the interfering device, the Tx device would transmit a predetermined 16-byte data sequence. The bit error rate (BER) was then calculated at the Rx device. This procedure was performed with the interfering device at 11 different distances from the Rx device (from 50 inches down to 2 inches). At each separation the SNR and BER measurement was repeated five times (a total of 55 measurements per experiment). These experiment were conducted using no FEC, 25%, 50%, 75%, and 100% FEC – i.e., 0, 4, 8, 12, and 16 parity bytes.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_exp_setup.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_exp_setup.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_exp_setup.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_exp_setup.png)|
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 15.** Experimental setup.                                                                                                                               |
 
 **Figure 16** shows a log-log plot of the BER vs. SNR. In general, each of these experiments follows the same trend. Looking closer at each end of the plot reveals some interesting behavior. **Figure 17** is a close up of the same plot at the low SNR end (0-10 dB). As expected, the addition of more FEC parity bytes results in lower BER. We would expect the same behavior at the opposite end of the plot as well; however, this was not observed. **Figure 18** shows the upper SNR end (15-25 dB). These results show that the addition of FEC parity bytes actually produces higher BER. This effect is a product of the Reed Solomon implementation. In my implementation FEC decoding is always performed and requires all `n-k` parity bytes. Errors in parity bytes can actually induce errors in correct data. Therefore, at higher SNR levels more redundancy actually results in more susceptibility to improper decoding. A better tactic would be to employ a cyclic redundancy check (CRC) to check if FEC decoding was even necessary upon reception of a transmission.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 16.** BER vs. SNR for different amounts of FEC parity bytes.                                                                                              |
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_lowhalf.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_lowhalf.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_lowhalf.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_lowhalf.png)|
 |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 17.** BER vs. SNR, low SNR end.                                                                                                                                           |
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_highhalf.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_highhalf.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_highhalf.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_highhalf.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 18.** BER vs. SNR, high SNR end.                                                                                                                                            |
 
@@ -189,7 +189,7 @@ Following the same encoding and inter-layer block shuffling approach used to enc
 
 **Figure 19** shows the same plot as before with the addition of this two layer encoding experiment. Interestingly, the two layer encoding performs even worse than using no FEC at low SNR levels, but above an SNR of 15 dB outperforms all five of the previous schemes. At low SNR levels it’s likely that the additional FEC layer amplified decoding errors. However, at higher SNR levels the layer technique acts as a guard against minor losses making transmissions less susceptible to parity errors.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_interleaving.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_ber_vs_snr_interleaving.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_interleaving.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_ber_vs_snr_interleaving.png)|
 |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 19.** BER vs. SNR with two layer FEC and four way interleaving.                                                                                                                     |
 
@@ -199,7 +199,7 @@ Sometimes the acoustic channel may be persistently noisy (e.g., in a crowded env
 
 Consider a scenario similar to that illustrated in **Figure 20** where a device wishes to broadcast a piece of information (e.g., an SSID, IP address, or cryptographic keypair) to a group of close by devices. Perhaps one of the devices is too far away to correctly decode the broadcast and must signal for help from a closer device that did correctly decode the broadcast.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_collaborative.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_collaborative.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_collaborative.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_collaborative.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 20.** Collaborative group agreement.                                                                                                                            |
 
@@ -207,7 +207,7 @@ To enable this type of collaborative interaction I mocked up a collaborative sha
 
 The key motivating idea of the application was to ensure that a device signaling for help would receive an assisting rebroadcast from the closest device with the correct broadcast. To accomplish this we can employ a sample counting technique. Given that each of the participating devices uses the same sampling rate and waits the same amount of time before responding to a signal for help, a device **_D1_** can quite simply infer that it is closest to another device **_D2_** that has signaled for help if the help signal is in **_D1_**’s buffer and no assisting response has been heard and the agreed upon helping period is up. This behavior is built into the collaborative application’s state machine (**Figure 21**). However, in practice it was difficult to achieve given the fine balance and inconsistent switching delay between the application’s listening and playing threads.
 
-|![http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_state_machine.png](http://mobile-acoustic-modems-in-action.googlecode.com/files/fig_state_machine.png)|
+|![https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_state_machine.png](https://github.com/jonasrmichel/mobile-acoustic-modems-in-action/raw/master/figures/fig_state_machine.png)|
 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |**Figure 21.** _Stop, Collaborate & Listen_ state machine, bolded states are displayed in the UI.                                                                        |
 
